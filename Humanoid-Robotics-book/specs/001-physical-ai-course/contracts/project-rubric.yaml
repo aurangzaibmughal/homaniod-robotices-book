@@ -1,0 +1,473 @@
+# Project Assessment Rubric Template
+# Physical AI & Humanoid Robotics Course
+
+metadata:
+  version: "1.0"
+  last_updated: "2025-12-07"
+  course: "Physical AI & Humanoid Robotics"
+  rubric_type: "project_assessment"
+
+# Rubric Structure
+# Each project uses this template with customized criteria descriptions
+
+rubric_template:
+  total_points: 100
+
+  categories:
+    - category: "Functionality"
+      weight: 0.40
+      points: 40
+      description: "Does the implementation work as specified?"
+
+      levels:
+        - level: "Exemplary"
+          points_range: [36, 40]
+          percentage: "90-100%"
+          description: "All requirements met with robust error handling and edge case coverage"
+          indicators:
+            - "All functional requirements fully implemented"
+            - "Graceful handling of unexpected inputs"
+            - "Edge cases identified and handled correctly"
+            - "System behavior predictable and correct under all test conditions"
+            - "Extra features or optimizations beyond requirements"
+
+        - level: "Proficient"
+          points_range: [32, 35]
+          percentage: "80-89%"
+          description: "All core requirements met with basic error handling"
+          indicators:
+            - "All primary functional requirements implemented"
+            - "Basic error handling present"
+            - "Most edge cases handled"
+            - "Minor issues in corner cases"
+            - "Meets all acceptance criteria from spec"
+
+        - level: "Developing"
+          points_range: [24, 31]
+          percentage: "60-79%"
+          description: "Most requirements met, functionality gaps in some areas"
+          indicators:
+            - "Core functionality works but incomplete"
+            - "Some requirements missing or partially implemented"
+            - "Error handling minimal or missing"
+            - "Edge cases not addressed"
+            - "Passes majority but not all tests"
+
+        - level: "Beginning"
+          points_range: [0, 23]
+          percentage: "0-59%"
+          description: "Partial implementation, major functionality missing"
+          indicators:
+            - "Significant gaps in core requirements"
+            - "Many features not working or missing"
+            - "No error handling"
+            - "Fails most test cases"
+            - "Does not meet minimum acceptance criteria"
+
+    - category: "Code Quality"
+      weight: 0.20
+      points: 20
+      description: "Is the code well-structured, documented, and maintainable?"
+
+      levels:
+        - level: "Exemplary"
+          points_range: [18, 20]
+          percentage: "90-100%"
+          description: "Clean architecture with comprehensive documentation"
+          indicators:
+            - "Clear modular structure following design patterns"
+            - "Comprehensive docstrings for all functions/classes"
+            - "Type hints used throughout (Python 3.10+)"
+            - "Follows PEP 8 / ROS 2 style guidelines"
+            - "Meaningful variable and function names"
+            - "Code is DRY (Don't Repeat Yourself)"
+            - "Appropriate use of abstractions"
+
+        - level: "Proficient"
+          points_range: [16, 17]
+          percentage: "80-89%"
+          description: "Good structure with adequate documentation"
+          indicators:
+            - "Logical code organization"
+            - "Most functions/classes documented"
+            - "Generally follows style conventions"
+            - "Code is readable and maintainable"
+            - "Minor style inconsistencies"
+
+        - level: "Developing"
+          points_range: [12, 15]
+          percentage: "60-79%"
+          description: "Inconsistent style, minimal documentation"
+          indicators:
+            - "Basic structure but disorganized in places"
+            - "Sparse documentation"
+            - "Inconsistent naming conventions"
+            - "Some code duplication"
+            - "Difficult to follow logic in parts"
+
+        - level: "Beginning"
+          points_range: [0, 11]
+          percentage: "0-59%"
+          description: "Poor structure, undocumented, hard to understand"
+          indicators:
+            - "Monolithic structure, no modularity"
+            - "Little to no documentation"
+            - "Inconsistent or unclear naming"
+            - "Significant code duplication"
+            - "Very difficult to understand or maintain"
+
+    - category: "Design & Architecture"
+      weight: 0.20
+      points: 20
+      description: "Are design decisions appropriate and well-justified?"
+
+      levels:
+        - level: "Exemplary"
+          points_range: [18, 20]
+          percentage: "90-100%"
+          description: "Excellent architecture with clear documentation of design decisions"
+          indicators:
+            - "Architecture diagram provided and accurate"
+            - "Design patterns used appropriately"
+            - "Trade-offs clearly documented"
+            - "Alternative approaches considered and justified"
+            - "Scalable and extensible design"
+            - "Appropriate separation of concerns"
+
+        - level: "Proficient"
+          points_range: [16, 17]
+          percentage: "80-89%"
+          description: "Good architectural decisions with basic justification"
+          indicators:
+            - "Clear system architecture"
+            - "Reasonable design choices"
+            - "Some documentation of trade-offs"
+            - "Mostly appropriate patterns used"
+            - "Minor architectural issues"
+
+        - level: "Developing"
+          points_range: [12, 15]
+          percentage: "60-79%"
+          description: "Basic architecture, limited justification"
+          indicators:
+            - "Basic structural organization"
+            - "Limited design documentation"
+            - "Some questionable design choices"
+            - "Patterns used but not always appropriately"
+            - "Could be more modular/flexible"
+
+        - level: "Beginning"
+          points_range: [0, 11]
+          percentage: "0-59%"
+          description: "Poor or missing architectural design"
+          indicators:
+            - "No clear architecture"
+            - "Design decisions not documented"
+            - "Inappropriate or missing patterns"
+            - "Tightly coupled components"
+            - "Not extensible or maintainable"
+
+    - category: "Testing & Validation"
+      weight: 0.10
+      points: 10
+      description: "Is the code properly tested and validated?"
+
+      levels:
+        - level: "Exemplary"
+          points_range: [9, 10]
+          percentage: "90-100%"
+          description: "Comprehensive test coverage with edge cases"
+          indicators:
+            - "All automated tests pass"
+            - "Additional tests beyond requirements"
+            - "Edge cases tested"
+            - "Integration tests included"
+            - "Test coverage >80%"
+            - "Validation scripts provided"
+
+        - level: "Proficient"
+          points_range: [8, 8]
+          percentage: "80-89%"
+          description: "Good test coverage, all provided tests pass"
+          indicators:
+            - "All provided tests pass"
+            - "Basic test coverage"
+            - "Main functionality validated"
+            - "Some edge case testing"
+
+        - level: "Developing"
+          points_range: [6, 7]
+          percentage: "60-79%"
+          description: "Limited testing, some test failures"
+          indicators:
+            - "Most tests pass"
+            - "Minimal test coverage"
+            - "Edge cases not tested"
+            - "Some validation missing"
+
+        - level: "Beginning"
+          points_range: [0, 5]
+          percentage: "0-59%"
+          description: "Inadequate testing, many failures"
+          indicators:
+            - "Many test failures"
+            - "Little to no test coverage"
+            - "No validation of requirements"
+            - "No edge case testing"
+
+    - category: "Documentation & Presentation"
+      weight: 0.10
+      points: 10
+      description: "Is the project well-documented and clearly presented?"
+
+      levels:
+        - level: "Exemplary"
+          points_range: [9, 10]
+          percentage: "90-100%"
+          description: "Comprehensive documentation and excellent presentation"
+          indicators:
+            - "Clear, detailed README with setup instructions"
+            - "Design document explaining architecture and decisions"
+            - "Usage examples and tutorials"
+            - "Known issues and limitations documented"
+            - "Demo video or live presentation excellent"
+            - "Questions answered confidently"
+
+        - level: "Proficient"
+          points_range: [8, 8]
+          percentage: "80-89%"
+          description: "Good documentation and clear presentation"
+          indicators:
+            - "README with essential information"
+            - "Basic design explanation"
+            - "Setup instructions clear"
+            - "Demo successful"
+            - "Adequate explanation of approach"
+
+        - level: "Developing"
+          points_range: [6, 7]
+          percentage: "60-79%"
+          description: "Basic documentation, unclear presentation"
+          indicators:
+            - "Minimal README"
+            - "Limited design explanation"
+            - "Demo partially successful"
+            - "Struggles to explain design choices"
+
+        - level: "Beginning"
+          points_range: [0, 5]
+          percentage: "0-59%"
+          description: "Poor or missing documentation"
+          indicators:
+            - "No README or incomplete"
+            - "No design documentation"
+            - "Demo fails or not presented"
+            - "Cannot explain implementation"
+
+  # Hardware Bonus (Extra Credit)
+  bonus:
+    category: "Hardware Demonstration"
+    points: 10
+    description: "Successfully demonstrate on physical robot (optional extra credit)"
+    optional: true
+
+    requirements:
+      - "Solution works in simulation (required baseline)"
+      - "Successfully deployed to physical hardware"
+      - "Demonstrates robustness in real-world conditions"
+      - "Handles sensor noise and real-world variability"
+
+    notes: "Hardware demo is optional. Students can achieve 100% without it."
+
+# Module-Specific Rubric Examples
+
+module_1_ros2_package:
+  project_name: "Complete ROS 2 Package Development"
+  total_points: 100
+
+  specific_requirements:
+    functionality:
+      - "Sensor node publishes data at 10+ Hz"
+      - "Processing node transforms data correctly"
+      - "Actuator node responds to commands within 100ms"
+      - "Launch file starts all nodes successfully"
+      - "Parameters configurable via YAML"
+
+    code_quality:
+      - "All nodes have proper ROS 2 structure"
+      - "Message types properly defined"
+      - "rclpy best practices followed"
+      - "Python code follows PEP 8"
+
+    design:
+      - "Architecture diagram shows node communication"
+      - "Appropriate use of topics vs services vs actions"
+      - "QoS policies justified"
+      - "Namespace usage explained"
+
+    testing:
+      - "Launch tests verify all nodes start"
+      - "Integration tests verify data flow"
+      - "Edge cases tested (node failure, message loss)"
+
+module_2_simulation:
+  project_name: "Gazebo Simulation Implementation"
+  total_points: 100
+
+  specific_requirements:
+    functionality:
+      - "Custom world loads successfully"
+      - "Robot spawns with correct URDF"
+      - "Sensors publish realistic data"
+      - "Physics simulation stable"
+      - "Robot navigates environment"
+
+    code_quality:
+      - "URDF properly structured"
+      - "Gazebo plugins configured correctly"
+      - "Launch files well-organized"
+
+    design:
+      - "World design appropriate for testing"
+      - "Sensor placement justified"
+      - "Model parameters realistic"
+
+    testing:
+      - "Simulation runs for 10+ minutes without crashes"
+      - "Sensor data validated"
+      - "Navigation tested in various scenarios"
+
+module_3_isaac_perception:
+  project_name: "Isaac-Based Perception Pipeline"
+  total_points: 100
+
+  specific_requirements:
+    functionality:
+      - "Synthetic data generation working"
+      - "Object detection model trained"
+      - "VSLAM localizes robot accurately"
+      - "Navigation stack integrated"
+      - "Real-time performance achieved"
+
+    code_quality:
+      - "Isaac ROS nodes properly configured"
+      - "Training scripts well-documented"
+      - "Model deployment code clean"
+
+    design:
+      - "Pipeline architecture diagram clear"
+      - "Model selection justified"
+      - "Domain randomization strategy explained"
+
+    testing:
+      - "Detection accuracy >80% on test set"
+      - "VSLAM drift <5cm over 100m"
+      - "Runs at 10+ FPS on Jetson"
+
+module_4_vla_capstone:
+  project_name: "Vision-Language-Action Integration"
+  total_points: 100
+
+  specific_requirements:
+    functionality:
+      - "Voice commands transcribed accurately"
+      - "LLM decomposes tasks into actions"
+      - "Robot executes planned actions"
+      - "Object manipulation successful"
+      - "End-to-end pipeline works"
+
+    code_quality:
+      - "LLM integration clean and modular"
+      - "Error handling robust"
+      - "API usage optimized"
+
+    design:
+      - "VLA architecture well-designed"
+      - "Prompt engineering documented"
+      - "Safety checks in place"
+
+    testing:
+      - "Task success rate >80%"
+      - "Handles paraphrased commands"
+      - "Graceful failure and recovery"
+
+# Usage Instructions for Instructors
+
+usage_instructions:
+  for_grading:
+    - "Use this rubric template for all module projects"
+    - "Customize specific_requirements for each project"
+    - "Fill out rubric during review, provide specific feedback"
+    - "Total points from all categories = 100 base + 10 bonus (optional)"
+
+  for_feedback:
+    - "Highlight specific indicators met/not met"
+    - "Provide actionable suggestions for improvement"
+    - "Reference specific code sections or design decisions"
+    - "Encourage students to review rubric before submission"
+
+  for_autograding:
+    - "Functionality tests can be automated (40 points)"
+    - "Code quality partially automated (linting, coverage)"
+    - "Design and documentation require manual review"
+    - "Use GitHub Actions for automated test execution"
+
+# Grading Workflow
+
+grading_workflow:
+  step1:
+    name: "Automated Testing"
+    points: "40 (Functionality)"
+    method: "GitHub Actions CI runs test suite"
+    duration: "Immediate"
+
+  step2:
+    name: "Code Review"
+    points: "20 (Code Quality)"
+    method: "TA reviews code structure, docs, style"
+    duration: "30 minutes per project"
+
+  step3:
+    name: "Design Review"
+    points: "20 (Design)"
+    method: "TA reviews architecture docs, diagrams"
+    duration: "20 minutes per project"
+
+  step4:
+    name: "Testing Review"
+    points: "10 (Testing)"
+    method: "Check test coverage, edge cases"
+    duration: "10 minutes per project"
+
+  step5:
+    name: "Documentation Review"
+    points: "10 (Documentation)"
+    method: "Review README, design doc, demo"
+    duration: "15 minutes per project"
+
+  step6:
+    name: "Demo Evaluation (Optional)"
+    points: "10 (Bonus)"
+    method: "Live hardware demonstration"
+    duration: "15 minutes per demo"
+
+  total_time_per_project: "90 minutes (excluding automated testing)"
+
+# Grade Calculation
+
+grade_calculation:
+  formula: "Total = (Functionality + Code Quality + Design + Testing + Documentation) + Bonus"
+  max_base: 100
+  max_with_bonus: 110
+
+  letter_grades:
+    A: ">= 90"
+    B: "80-89"
+    C: "70-79"
+    D: "60-69"
+    F: "< 60"
+
+  notes:
+    - "Bonus points above 100 can offset losses in other categories"
+    - "Hardware demo encouraged but not required"
+    - "Students can earn full marks without hardware demo"

@@ -1,0 +1,661 @@
+# Hardware Specifications
+# Physical AI & Humanoid Robotics Course
+
+metadata:
+  version: "1.0"
+  last_updated: "2025-12-07"
+  course: "Physical AI & Humanoid Robotics"
+  currency: "USD"
+
+# Workstation Configurations
+
+workstations:
+  minimum_spec:
+    name: "Minimum Workstation"
+    purpose: "Run Isaac Sim and basic simulations"
+    use_case: "Individual student workstation for development"
+    estimated_cost: 2500
+
+    components:
+      gpu:
+        manufacturer: "NVIDIA"
+        model: "RTX 4070 Ti"
+        vram: "12GB"
+        architecture: "Ada Lovelace"
+        cuda_cores: 7680
+        tensor_cores: 240
+        rt_cores: 60
+        tdp: "285W"
+        notes: "Minimum for Isaac Sim; 12GB VRAM sufficient for basic scenes"
+
+      cpu:
+        options:
+          - manufacturer: "AMD"
+            model: "Ryzen 9 5900X"
+            cores: 12
+            threads: 24
+            base_clock: "3.7 GHz"
+            boost_clock: "4.8 GHz"
+            tdp: "105W"
+
+          - manufacturer: "Intel"
+            model: "Core i9-12900K"
+            cores: 16
+            threads: 24
+            base_clock: "3.2 GHz"
+            boost_clock: "5.2 GHz"
+            tdp: "125W"
+
+        notes: "Physics calculations CPU-intensive; 12+ cores recommended"
+
+      memory:
+        capacity: "64GB"
+        type: "DDR4"
+        speed: "3200 MHz"
+        configuration: "2x32GB"
+        notes: "32GB absolute minimum; 64GB prevents crashes in complex scenes"
+
+      storage:
+        primary:
+          capacity: "1TB"
+          type: "NVMe SSD"
+          interface: "PCIe Gen 3"
+          read_speed: "3500 MB/s"
+          write_speed: "3000 MB/s"
+        notes: "Isaac Sim assets and datasets require fast storage"
+
+      motherboard:
+        requirements:
+          - "PCIe 4.0 support"
+          - "M.2 NVMe slots"
+          - "USB 3.2 Gen 2"
+          - "Gigabit Ethernet minimum"
+
+      power_supply:
+        wattage: "850W"
+        rating: "80 Plus Gold"
+        notes: "Sufficient headroom for GPU and CPU under load"
+
+      operating_system:
+        distribution: "Ubuntu"
+        version: "22.04 LTS"
+        kernel: "5.15+"
+        notes: "Native Linux required; Windows WSL2 not recommended for ROS 2"
+
+  recommended_spec:
+    name: "Recommended Workstation"
+    purpose: "Optimal performance for complex simulations and training"
+    use_case: "Lab workstations or advanced students"
+    estimated_cost: 4000
+
+    components:
+      gpu:
+        manufacturer: "NVIDIA"
+        model: "RTX 4090"
+        vram: "24GB"
+        architecture: "Ada Lovelace"
+        cuda_cores: 16384
+        tensor_cores: 512
+        rt_cores: 128
+        tdp: "450W"
+        notes: "Allows smooth sim-to-real training with large batches"
+
+      cpu:
+        manufacturer: "AMD"
+        model: "Ryzen 9 7950X"
+        cores: 16
+        threads: 32
+        base_clock: "4.5 GHz"
+        boost_clock: "5.7 GHz"
+        tdp: "170W"
+
+      memory:
+        capacity: "128GB"
+        type: "DDR5"
+        speed: "5200 MHz"
+        configuration: "4x32GB"
+
+      storage:
+        primary:
+          capacity: "2TB"
+          type: "NVMe SSD"
+          interface: "PCIe Gen 4"
+          read_speed: "7000 MB/s"
+          write_speed: "6000 MB/s"
+        secondary:
+          capacity: "4TB"
+          type: "SATA SSD"
+          notes: "For datasets and simulation recordings"
+
+      power_supply:
+        wattage: "1000W"
+        rating: "80 Plus Platinum"
+
+  cloud_alternative:
+    name: "AWS Cloud Workstation"
+    purpose: "Cloud-based development for students without local RTX hardware"
+    use_case: "Students with Mac/Windows or older hardware"
+
+    instance:
+      provider: "AWS EC2"
+      instance_type: "g5.2xlarge"
+      vcpu: 8
+      memory: "32GB"
+      gpu:
+        model: "NVIDIA A10G"
+        count: 1
+        vram: "24GB"
+      storage:
+        type: "EBS gp3"
+        capacity: "500GB"
+        iops: 3000
+
+    cost_model:
+      on_demand: "$1.52/hour"
+      spot_instance: "$0.50/hour (approx)"
+      monthly_estimate: "$180-200"
+      quarter_estimate: "$180 (120 hours at $1.50/hour)"
+
+    setup:
+      ami: "Custom Ubuntu 22.04 with ROS 2 Humble + Isaac Sim"
+      access_methods:
+        - "SSH"
+        - "NoMachine remote desktop"
+        - "VNC over SSH tunnel"
+        - "JupyterHub for Jupyter notebooks"
+
+    notes: "Auto-shutdown after 2 hours idle; spending alerts at 50%/75%/90%"
+
+# Edge AI Hardware
+
+edge_devices:
+  economy_kit:
+    name: "Economy Jetson Student Kit"
+    total_cost: 697
+    purpose: "Edge inference and hardware deployment learning"
+    target_audience: "All students (personal ownership or loan)"
+
+    components:
+      - component: "compute"
+        name: "NVIDIA Jetson Orin Nano Super Dev Kit"
+        model: "8GB"
+        cost: 249
+        specs:
+          ai_performance: "40 TOPS"
+          gpu_cores: 1024
+          cpu_cores: "6-core Arm Cortex-A78AE"
+          memory: "8GB LPDDR5"
+          storage: "microSD (not included)"
+          connectivity:
+            - "Gigabit Ethernet"
+            - "WiFi 6E (included)"
+            - "Bluetooth 5.2"
+          usb_ports: "4x USB 3.2"
+          video_out: "HDMI 2.1"
+          power: "5V/4A via USB-C or barrel jack"
+        notes: "New 2024 model; price dropped from $499 to $249"
+        alternatives:
+          - model: "Jetson Orin NX (16GB)"
+            cost: 649
+            upgrade: "Double memory and performance"
+
+      - component: "camera"
+        name: "Intel RealSense D435i"
+        cost: 349
+        specs:
+          rgb_resolution: "1920x1080 @ 30fps"
+          depth_resolution: "1280x720 @ 90fps"
+          depth_range: "0.3m to 3m"
+          fov: "87° x 58°"
+          imu: "BMI055 (accel + gyro)"
+          interface: "USB 3.1 Gen 1"
+        notes: "Industry standard; excellent ROS 2 support via librealsense2"
+        alternatives:
+          - model: "RealSense D455"
+            cost: 389
+            upgrade: "Longer range (up to 20m)"
+          - model: "Oak-D Lite"
+            cost: 149
+            downgrade: "Budget option, less mature drivers"
+
+      - component: "microphone"
+        name: "ReSpeaker USB Mic Array v2.0"
+        cost: 69
+        specs:
+          microphones: "6-element circular array"
+          beamforming: "Yes"
+          far_field: "3-5 meter range"
+          interface: "USB 2.0"
+          led_ring: "12 RGB LEDs"
+        notes: "Essential for voice commands in noisy environments"
+        alternatives:
+          - model: "Cheap USB mic"
+            cost: 20
+            downgrade: "Unusable beyond 1m, high noise"
+
+      - component: "storage"
+        name: "Samsung EVO Plus microSD 128GB"
+        cost: 30
+        specs:
+          capacity: "128GB"
+          type: "microSDXC UHS-I U3"
+          read_speed: "100 MB/s"
+          write_speed: "90 MB/s"
+        notes: "High-endurance card survives ROS logging"
+
+    setup_guides:
+      - "Jetson Orin Nano flashing with JetPack 6.0"
+      - "RealSense D435i driver installation and calibration"
+      - "ReSpeaker firmware update and audio configuration"
+      - "Isaac ROS installation on Jetson"
+
+    power_requirements:
+      jetson: "5V/4A (20W)"
+      realsense: "USB-powered"
+      respeaker: "USB-powered"
+      total: "20W + USB peripherals"
+
+  premium_kit:
+    name: "Premium Edge Kit"
+    total_cost: 1249
+    purpose: "Maximum edge performance"
+
+    components:
+      - component: "compute"
+        name: "NVIDIA Jetson AGX Orin 64GB"
+        cost: 1999
+        specs:
+          ai_performance: "275 TOPS"
+          memory: "64GB"
+        notes: "For advanced students or shared lab resource"
+
+      - component: "camera"
+        name: "Stereolabs ZED 2i"
+        cost: 449
+        specs:
+          stereo_depth: "Up to 20m"
+          neural_depth: "AI-enhanced depth"
+          tracking: "Built-in SLAM"
+
+# Robot Platforms
+
+robot_platforms:
+  proxy_option:
+    name: "Unitree Go2 Quadruped"
+    type: "Quadruped"
+    cost: 2800
+    purpose: "Proxy robot for learning Physical AI concepts"
+    students_supported: "10-15 (shared resource)"
+
+    specs:
+      dimensions: "705mm x 310mm x 400mm"
+      weight: "15kg"
+      max_speed: "3.5 m/s"
+      battery: "15Ah, ~1 hour runtime"
+      payload: "5kg"
+      connectivity: "4G LTE, WiFi"
+      onboard_compute: "NVIDIA Jetson (varies by model)"
+      cameras: "3x RGB + depth sensors"
+      lidar: "Optional"
+
+    software:
+      ros_support: "Excellent (ROS 2 packages available)"
+      sdk: "Unitree SDK"
+      simulation: "URDF models for Gazebo/Isaac"
+
+    rationale: "Excellent ROS 2 support; durable; teaches 90% of concepts applicable to humanoids"
+
+    pros:
+      - "Highly durable (withstands student learning)"
+      - "Excellent community support"
+      - "Affordable for shared lab"
+      - "Fast locomotion for demos"
+
+    cons:
+      - "Not bipedal (different kinematics from humanoids)"
+      - "Limited manipulation (no arms)"
+
+  miniature_humanoid:
+    name: "Robotis OP3"
+    type: "Humanoid"
+    cost: 12000
+    purpose: "Affordable humanoid for bipedal locomotion and manipulation"
+    students_supported: "5-10 (shared resource)"
+
+    specs:
+      height: "510mm"
+      weight: "3.5kg"
+      dof: 20
+      actuators: "Dynamixel XM-430"
+      onboard_compute: "Intel NUC"
+      camera: "Logitech C920"
+      battery: "11.1V LiPo, ~30 min runtime"
+
+    software:
+      ros_support: "Good (ROS 1 Melodic, ROS 2 ports available)"
+      simulation: "Gazebo models available"
+
+    pros:
+      - "Bipedal locomotion"
+      - "Manipulation capabilities"
+      - "Open-source platform"
+
+    cons:
+      - "Older platform (2016 design)"
+      - "Limited payload"
+      - "Short battery life"
+
+  premium_humanoid:
+    name: "Unitree G1 Humanoid"
+    type: "Humanoid"
+    cost: 16000
+    purpose: "Production-grade humanoid for advanced research"
+    students_supported: "20-30 (primary demo robot)"
+
+    specs:
+      height: "1270mm"
+      weight: "35kg"
+      dof: "Over 20"
+      actuators: "Unitree proprietary"
+      payload: "5kg per arm"
+      battery: "Lithium, ~2 hour runtime"
+      onboard_compute: "Jetson Orin"
+
+    software:
+      ros_support: "Developing (Unitree SDK with ROS bridge)"
+      sdk: "Open SDK"
+      simulation: "USD models for Isaac Sim"
+
+    pros:
+      - "Dynamic walking capable"
+      - "Dexterous manipulation"
+      - "Modern design"
+      - "Industry-relevant"
+
+    cons:
+      - "Expensive for multiple units"
+      - "Newer platform (evolving software)"
+
+  budget_option:
+    name: "Hiwonder TonyPi Pro"
+    type: "Humanoid"
+    cost: 600
+    purpose: "Ultra-budget humanoid (not recommended as primary)"
+    students_supported: "1 (personal ownership)"
+
+    specs:
+      height: "~300mm"
+      dof: 16
+      compute: "Raspberry Pi 4"
+      camera: "Raspberry Pi Camera"
+
+    cons:
+      - "Cannot run Isaac ROS (insufficient compute)"
+      - "Limited durability"
+      - "Toy-grade actuators"
+      - "Not suitable for AI workloads"
+
+    notes: "Only suitable for basic kinematics learning, not AI deployment"
+
+# Lab Equipment
+
+lab_equipment:
+  testing_arena:
+    name: "Robot Testing Arena"
+    description: "Safe enclosed space for robot operation"
+    cost: 2000
+
+    components:
+      - "2m x 3m padded floor mat"
+      - "Safety barriers/fencing"
+      - "Overhead camera for recording"
+      - "Charging station"
+      - "Tool storage"
+
+  sensor_calibration:
+    name: "Sensor Calibration Kit"
+    cost: 500
+
+    components:
+      - "Checkerboard calibration targets"
+      - "ArUco marker sets"
+      - "Color calibration charts"
+      - "Tripods and mounting hardware"
+
+  repair_and_maintenance:
+    name: "Maintenance Kit"
+    cost: 300
+
+    components:
+      - "Spare actuators"
+      - "Replacement sensors"
+      - "Tools (hex keys, screwdrivers)"
+      - "Lubricants and cleaning supplies"
+      - "Spare batteries/chargers"
+
+# Purchase Models
+
+purchase_models:
+  student_purchase:
+    name: "Student Direct Purchase"
+    description: "Students buy and keep hardware"
+    upfront_cost: 697
+    ownership: "Student"
+
+    pros:
+      - "Students own equipment after course"
+      - "Flexible usage (anytime access)"
+      - "Portfolio/resume value"
+
+    cons:
+      - "Upfront cost barrier"
+      - "Shipping delays possible"
+      - "Student responsible for damage"
+
+  institutional_loan:
+    name: "Institutional Loan Program"
+    description: "University owns, students borrow"
+    student_cost: 150
+    institutional_cost: 21000
+
+    calculation:
+      kit_cost: 700
+      kits_needed: 30
+      total: 21000
+
+    pros:
+      - "Lower student cost"
+      - "University maintains assets"
+      - "Reusable across cohorts"
+
+    cons:
+      - "Logistics (check-in/check-out)"
+      - "Breakage tracking"
+      - "Limited quantity"
+
+  hybrid_model:
+    name: "Hybrid (Recommended)"
+    description: "Students buy if able, loan program for financial hardship"
+
+    implementation:
+      - "Majority (20 students) purchase"
+      - "Loan pool (10 kits) for hardship cases"
+      - "Deposit ($50 refundable) for loans"
+
+    cost:
+      institutional_investment: 7000
+      average_student_cost: 600
+
+# Procurement Timeline
+
+procurement:
+  planning_phase:
+    when: "6 months before course start"
+    actions:
+      - "Determine hardware model (purchase vs loan)"
+      - "Apply for institutional funding"
+      - "Get procurement approvals"
+
+  ordering_phase:
+    when: "3-4 months before course start"
+    actions:
+      - "Place bulk orders (volume discounts possible)"
+      - "Order cloud credits (AWS Academy application)"
+      - "Confirm vendor lead times"
+
+  setup_phase:
+    when: "1-2 months before course start"
+    actions:
+      - "Flash Jetson kits with course image"
+      - "Configure AWS AMI"
+      - "Test all hardware"
+      - "Create troubleshooting documentation"
+
+  distribution_phase:
+    when: "Week 1 of course"
+    actions:
+      - "Distribute kits to students"
+      - "Guided setup session"
+      - "Verify all students have working hardware"
+      - "Establish loan check-out process"
+
+# Budget Summary
+
+budget_summary:
+  per_student_costs:
+    jetson_kit: 697
+    cloud_workstation: 180
+    total_per_student: 877
+
+  institutional_costs:
+    lab_robots:
+      - item: "2x Unitree Go2"
+        cost: 5600
+      - item: "1x Unitree G1 Humanoid"
+        cost: 16000
+
+    lab_equipment:
+      - item: "Testing arena"
+        cost: 2000
+      - item: "Calibration kit"
+        cost: 500
+      - item: "Maintenance kit"
+        cost: 300
+
+    loan_pool:
+      - item: "10x Jetson kits"
+        cost: 7000
+
+    total_institutional: 31400
+
+  total_program_cost:
+    students: 30
+    student_hardware: 26310
+    institutional: 31400
+    grand_total: 57710
+
+  cost_per_student_amortized:
+    calculation: "57710 / 30 students"
+    result: 1924
+
+  notes: "Institutional costs amortize over multiple cohorts; hardware usable 3-5 years"
+
+# Vendors and Suppliers
+
+vendors:
+  jetson:
+    name: "NVIDIA Developer Store"
+    url: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
+    notes: "Direct purchase or authorized distributors (Arrow, Digi-Key)"
+
+  realsense:
+    name: "Intel RealSense Store"
+    url: "https://www.intelrealsense.com/buy/"
+    notes: "Also available Amazon, Mouser"
+
+  respeaker:
+    name: "Seeed Studio"
+    url: "https://www.seeedstudio.com/"
+    notes: "Ships internationally"
+
+  robots:
+    unitree:
+      name: "Unitree Robotics"
+      url: "https://www.unitree.com/"
+      notes: "Direct purchase or authorized resellers"
+
+    robotis:
+      name: "ROBOTIS"
+      url: "https://www.robotis.us/"
+      notes: "OP3 available direct or educational distributors"
+
+  cloud:
+    aws:
+      name: "AWS Academy"
+      url: "https://aws.amazon.com/education/awsacademy/"
+      notes: "Apply as educational institution; provides student credits"
+
+# Support and Warranty
+
+support:
+  jetson:
+    warranty: "1 year limited"
+    support: "NVIDIA Developer Forums"
+    documentation: "Comprehensive"
+
+  realsense:
+    warranty: "1 year limited"
+    support: "GitHub issues, community forums"
+    documentation: "Excellent"
+
+  robots:
+    warranty: "Varies (1-2 years)"
+    support: "Manufacturer forums, some provide training"
+    documentation: "Varies by platform"
+
+# Maintenance and Lifecycle
+
+lifecycle:
+  jetson_kits:
+    expected_lifespan: "3-5 years"
+    annual_failure_rate: "5-10%"
+    replacement_budget: "~$700/year for 30-student cohort"
+
+  robots:
+    expected_lifespan: "5-10 years with maintenance"
+    annual_maintenance: "$500-1000 per robot"
+    major_repairs: "Budget 10% of robot cost annually"
+
+  cloud:
+    ongoing_cost: "$180 per student per quarter"
+    scalable: "Yes (add students as needed)"
+
+# Recommendations
+
+recommendations:
+  minimum_viable_program:
+    budget: 25000
+    configuration:
+      - "15 students (small cohort)"
+      - "Cloud workstations only (no local RTX)"
+      - "10 Jetson kits (loan program)"
+      - "1 Unitree Go2 (shared)"
+      - "Basic lab equipment"
+
+  recommended_program:
+    budget: 60000
+    configuration:
+      - "30 students"
+      - "Mix of local RTX workstations (10) + cloud (20)"
+      - "30 Jetson kits (student purchase or loan)"
+      - "2 Unitree Go2 + 1 Unitree G1"
+      - "Full lab equipment"
+
+  premium_program:
+    budget: 150000
+    configuration:
+      - "30 students"
+      - "All students with local RTX workstations"
+      - "30 Jetson kits"
+      - "3 Unitree G1 humanoids"
+      - "Premium lab with motion capture"
